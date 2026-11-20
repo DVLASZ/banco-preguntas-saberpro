@@ -1,7 +1,7 @@
 # Servicios de negocio
 
 Cada carpeta es un microservicio pequeño y con una sola responsabilidad, con su propia base de datos (PostgreSQL, salvo
-`validation-service`, que no guarda nada), su propia imagen de Docker y su propio Swagger. Son diez servicios.
+`validation-service`, que no guarda nada), su propia imagen de Docker y su propio Swagger. Son doce servicios.
 
 La mayor parte de la comunicación es por eventos en RabbitMQ (cada servicio publica con Outbox y escucha lo que le interesa). Hay solo
 dos llamadas REST síncronas entre servicios, todas con la identidad de quien hizo la petición (la propaga `bp-platform`) para que el

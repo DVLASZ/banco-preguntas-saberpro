@@ -71,12 +71,12 @@ rúbrica y tres más completan el catálogo); cada fila indica las clases reales
   (`if (estado != BORRADOR)`) por el servicio de aplicación.
 - Solución: cada estado es una clase (`FaseBorrador`, `FaseEnRevision`...) que implementa solo las operaciones que admite
   (`enviarARevision`, `iniciarRevision`, `aprobar`, `rechazar`, `reabrir`, `publicar`, `archivar`) y devuelve el estado
-  siguiente; las demás lanzan `OperacionNoPermitidaException` con el mensaje de siempre. `Question` delega en su fase
+  siguiente; las demás lanzan `OperacionNoPermitidaException` con el mensaje de siempre. `CicloDeVida` (en `lifecycle-service`) delega en su fase
   (`esEditable`, `enviarARevision`, `reabrir`...) y `EstadoPregunta.puedePasarA` también. `EstadoPregunta` sigue siendo el
   identificador que se guarda y viaja en los eventos.
 - Para agregar un estado nuevo: una clase más y una línea en `FaseDePregunta.de`.
-- Prueba: `FaseDePreguntaTest` (cada operación solo desde su estado, coincidencia con la tabla de RF-15, la pregunta
-  delega en su fase) y `EstadoPreguntaTest`.
+- Prueba: `FaseDePreguntaTest` (cada operación solo desde su estado, coincidencia con la tabla de RF-15 y que solo el borrador
+  se modifica) y `EstadoPreguntaTest`; las siete `Fase*Test` prueban cada fase.
 
 ### Template Method · `ReglaPorOpcion`
 
@@ -129,10 +129,10 @@ Esto no es un patrón GoF; se documenta porque explica una decisión del código
 |---|---|
 | API Gateway | `api-gateway` (Spring Cloud Gateway): entrada única, autorización, CORS |
 | Service Registry y Discovery | Eureka (`discovery-server`); las réplicas se registran solas |
-| Base de datos por servicio | Nueve instancias de PostgreSQL (una por servicio, menos `validation-service`, que no guarda datos) |
+| Base de datos por servicio | Once instancias de PostgreSQL (una por servicio, menos `validation-service`, que no guarda datos) |
 | Arquitectura orientada a eventos | RabbitMQ, exchange *topic* `bancopreguntas.events` |
 | Consumidor idempotente | Tabla `processed_event` en cada consumidor |
-| Transactional Outbox | lifecycle, assignment, evaluation, notification y user: el evento se guarda con el cambio y un relevo lo publica |
+| Transactional Outbox | `bp-platform` lo implementa y lo usan assignment, evaluation, lifecycle, notification, question, simulation y user: el evento se guarda con el cambio y un relevo lo publica |
 | Circuit Breaker, Retry y Bulkhead | Gateway (Resilience4J) |
 | Dead Letter Queue | `bancopreguntas.dead-letter`, por política de RabbitMQ |
 | Seguridad con JWT | Keycloak, validado en el gateway y en cada servicio |
