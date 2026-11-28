@@ -95,6 +95,8 @@ docker compose up -d --build
 | Eureka | http://localhost:8761 |
 | RabbitMQ | http://localhost:15672 |
 
+Si el primer `up` termina con "dependency failed to start: container bp-rabbitmq is unhealthy", no pasa nada grave: con un volumen nuevo RabbitMQ se reinicia una vez al arrancar. Basta repetir `docker compose up -d` y quedan los 29 contenedores sanos (el contenedor `bp-rabbitmq-policy`, que configura la cola de mensajes muertos, reintenta solo).
+
 Usuarios de prueba (solo entorno local), definidos en [`infraestructura/keycloak/bancopreguntas-realm.json`](infraestructura/keycloak/bancopreguntas-realm.json):
 `admin`, `autor1`, `autor2` y `revisor1` a `revisor5`. La clave de desarrollo está en ese archivo.
 
@@ -178,6 +180,6 @@ infrastructure/   Adaptadores: JPA/PostgreSQL (Flyway), RabbitMQ, configuración
 api/              Controlador REST, DTOs y manejo de errores
 ```
 
-## Pendiente (corte 3)
+## Documentación
 
-El documento final en PDF y la sustentación.
+El documento final de arquitectura está en [`docs/corte-3`](../docs/corte-3/Documento-Arquitectura-Final.md), también en PDF y Word.
