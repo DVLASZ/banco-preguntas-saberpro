@@ -274,7 +274,7 @@ https://dvlasz.atlassian.net/jira/software/projects/SCRUM/boards/1.
 | SCRUM-106 | HU-T32 Pruebas del dominio de todos los servicios y cobertura con JaCoCo | Laura | Finalizada |
 | SCRUM-107 | HU-T33 Seguridad con Keycloak y JWT documentada y verificada con todos los roles | Laura | Finalizada |
 | SCRUM-108 | HU-T34 Documento final de arquitectura en PDF y README del repositorio | Edward | Finalizada |
-| SCRUM-109 | HU-T35 Sustentación presencial del tercer corte | Edward, Laura y Kevin | Por hacer |
+| SCRUM-109 | HU-T35 Sustentación presencial del tercer corte | Edward, Laura y Kevin | Finalizada |
 | SCRUM-92 | HU-T20 simulation-service | Kevin | Finalizada |
 | SCRUM-93 | HU-T21 tracking-service | Laura | Finalizada |
 | SCRUM-96 | HU-T24 Frontend de estudiante y docente | Edward | Finalizada |
@@ -779,12 +779,12 @@ Están implementados nueve patrones GoF, con sus clases y pruebas, y los patrone
   (if (estado != BORRADOR)) por el servicio de aplicación.
 - Solución: cada estado es una clase (FaseBorrador, FaseEnRevision...) que implementa solo las operaciones que admite
   (enviarARevision, iniciarRevision, aprobar, rechazar, reabrir, publicar, archivar) y devuelve el estado
-  siguiente; las demás lanzan OperacionNoPermitidaException con el mensaje de siempre. Question delega en su fase
+  siguiente; las demás lanzan OperacionNoPermitidaException con el mensaje de siempre. CicloDeVida (en lifecycle-service) delega en su fase
   (esEditable, enviarARevision, reabrir...) y EstadoPregunta.puedePasarA también. EstadoPregunta sigue siendo el
   identificador que se guarda y viaja en los eventos.
 - Para agregar un estado nuevo: una clase más y una línea en FaseDePregunta.de.
-- Prueba: FaseDePreguntaTest (cada operación solo desde su estado, coincidencia con la tabla de RF-15, la pregunta
-  delega en su fase) y EstadoPreguntaTest.
+- Prueba: FaseDePreguntaTest (cada operación solo desde su estado, coincidencia con la tabla de RF-15 y que solo el borrador
+  se modifica) y EstadoPreguntaTest; las siete Fase*Test prueban cada fase.
 
 #### Template Method · ReglaPorOpcion
 
@@ -935,7 +935,7 @@ Cada corte vive en su rama, que se integra a main cuando se entrega. Las ramas d
 | main | Entregas estables. Recibe cada corte con un merge | Rama de integración |
 | corte-1 | Monolito del primer corte, congelado | 31 commits, del 2026-09-07 al 2026-10-19 |
 | corte-2 | Microservicios y frontend del segundo corte | 103 commits en total, 74 sobre corte-1, hasta el 2026-11-03 |
-| corte-3 | Tercer corte: hexagonal con DDD, simulacros y seguimiento, cobertura, seguridad, Docker y documentos | 55 commits sobre corte-2 |
+| corte-3 | Tercer corte: hexagonal con DDD, simulacros y seguimiento, cobertura, seguridad, Docker y documentos | 58 commits sobre corte-2 |
 
 Los commits del tercer corte se prepararon en la rama local y se publican por partes, como pide el flujo de trabajo del equipo: primero la documentación y después cada servicio, de modo que cada parte compile.
 
@@ -947,10 +947,10 @@ La autoría de un commit es la de quien escribió esa parte. El archivo .mailmap
 
 | Integrante | Corte 1 | Corte 2 | Corte 3 | Total |
 |---|---|---|---|---|
-| Edward Esteban Dávila Salazar | 22 | 41 | 29 | 92 |
+| Edward Esteban Dávila Salazar | 22 | 41 | 32 | 95 |
 | Laura Isabel Sánchez Fernández | 4 | 17 | 12 | 33 |
 | Kevin Yesid Castaño Herrera | 2 | 16 | 14 | 32 |
-| Total | 28 | 74 | 55 | 157 |
+| Total | 28 | 74 | 58 | 160 |
 
 ### 8.3 De Jira a Git
 
@@ -961,7 +961,7 @@ Cada historia de Jira tiene una carpeta del repositorio donde vive su código. C
 | Jira | Qué es | Carpeta | Commits | Autores |
 |---|---|---|---|---|
 | SCRUM-7 a 9, 24 | HU-01 a HU-04 en el monolito | monolito/modulos/modulo-preguntas, monolito/modulos/modulo-revision | 4 | Laura 2, Edward 1, Kevin 1 |
-| SCRUM-42, 52 a 54 | Docker Compose y RabbitMQ | docker-compose.yml, plataforma | 8 | Edward 6, Laura 2 |
+| SCRUM-42, 52 a 54 | Docker Compose y RabbitMQ | docker-compose.yml, plataforma | 9 | Edward 7, Laura 2 |
 | SCRUM-43, 55 a 60 | question-service | servicios/question-service | 12 | Edward 7, Laura 5 |
 | SCRUM-44, 76, 77 | assignment-service y evaluation-service | servicios/assignment-service, servicios/evaluation-service | 10 | Kevin 7, Laura 3 |
 | SCRUM-45, 61 a 63 | user-service | servicios/user-service | 6 | Laura 4, Edward 2 |
@@ -973,7 +973,7 @@ Cada historia de Jira tiene una carpeta del repositorio donde vive su código. C
 | SCRUM-92 | simulation-service | servicios/simulation-service | 10 | Kevin 4, Edward 3, Laura 3 |
 | SCRUM-93 | tracking-service | servicios/tracking-service | 8 | Laura 4, Edward 3, Kevin 1 |
 | SCRUM-105 | Hexagonal y DDD en evaluation-service | servicios/evaluation-service/src/main/java/co/unicauca/bancopreguntas/evaluation/adapter | 2 | Kevin 2 |
-| SCRUM-108 | Documentos de arquitectura y README | docs, README.md | 66 | Edward 40, Laura 19, Kevin 6 |
+| SCRUM-108 | Documentos de arquitectura y README | docs, README.md | 69 | Edward 43, Laura 19, Kevin 6 |
 
 La columna de commits cuenta todos los commits de la rama corte-3 que tocaron la carpeta, desde el primero. Los de las historias del segundo corte vienen heredados de corte-2.
 
