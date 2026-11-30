@@ -935,7 +935,7 @@ Cada corte vive en su rama, que se integra a main cuando se entrega. Las ramas d
 | main | Entregas estables. Recibe cada corte con un merge | Rama de integración |
 | corte-1 | Monolito del primer corte, congelado | 31 commits, del 2026-09-07 al 2026-10-19 |
 | corte-2 | Microservicios y frontend del segundo corte | 103 commits en total, 74 sobre corte-1, hasta el 2026-11-03 |
-| corte-3 | Tercer corte: hexagonal con DDD, simulacros y seguimiento, cobertura, seguridad, Docker y documentos | 58 commits sobre corte-2 |
+| corte-3 | Tercer corte: hexagonal con DDD, simulacros y seguimiento, cobertura, seguridad, Docker y documentos | 59 commits sobre corte-2 |
 
 Los commits del tercer corte se prepararon en la rama local y se publican por partes, como pide el flujo de trabajo del equipo: primero la documentación y después cada servicio, de modo que cada parte compile.
 
@@ -947,10 +947,10 @@ La autoría de un commit es la de quien escribió esa parte. El archivo .mailmap
 
 | Integrante | Corte 1 | Corte 2 | Corte 3 | Total |
 |---|---|---|---|---|
-| Edward Esteban Dávila Salazar | 22 | 41 | 32 | 95 |
+| Edward Esteban Dávila Salazar | 22 | 41 | 33 | 96 |
 | Laura Isabel Sánchez Fernández | 4 | 17 | 12 | 33 |
 | Kevin Yesid Castaño Herrera | 2 | 16 | 14 | 32 |
-| Total | 28 | 74 | 58 | 160 |
+| Total | 28 | 74 | 59 | 161 |
 
 ### 8.3 De Jira a Git
 
@@ -960,20 +960,20 @@ Cada historia de Jira tiene una carpeta del repositorio donde vive su código. C
 
 | Jira | Qué es | Carpeta | Commits | Autores |
 |---|---|---|---|---|
-| SCRUM-7 a 9, 24 | HU-01 a HU-04 en el monolito | monolito/modulos/modulo-preguntas, monolito/modulos/modulo-revision | 4 | Laura 2, Edward 1, Kevin 1 |
-| SCRUM-42, 52 a 54 | Docker Compose y RabbitMQ | docker-compose.yml, plataforma | 9 | Edward 7, Laura 2 |
-| SCRUM-43, 55 a 60 | question-service | servicios/question-service | 12 | Edward 7, Laura 5 |
-| SCRUM-44, 76, 77 | assignment-service y evaluation-service | servicios/assignment-service, servicios/evaluation-service | 10 | Kevin 7, Laura 3 |
-| SCRUM-45, 61 a 63 | user-service | servicios/user-service | 6 | Laura 4, Edward 2 |
-| SCRUM-46, 78, 79 | notification-service y email-service | servicios/notification-service, servicios/email-service | 12 | Edward 7, Laura 4, Kevin 1 |
-| SCRUM-47, 64 a 66 | api-gateway | infraestructura/api-gateway | 7 | Edward 5, Laura 2 |
-| SCRUM-49, 80 a 83 | Frontend web | frontend | 21 | Edward 18, Kevin 2, Laura 1 |
-| SCRUM-72, 84, 85 | history-service | servicios/history-service | 8 | Kevin 4, Edward 2, Laura 2 |
+| SCRUM-7 a 9, 24 | HU-01 a HU-04 en el monolito | monolito/modulos/modulo-preguntas, monolito/modulos/modulo-revision | 5 | Edward 2, Laura 2, Kevin 1 |
+| SCRUM-42, 52 a 54 | Docker Compose y RabbitMQ | docker-compose.yml, plataforma | 10 | Edward 8, Laura 2 |
+| SCRUM-43, 55 a 60 | question-service | servicios/question-service | 13 | Edward 8, Laura 5 |
+| SCRUM-44, 76, 77 | assignment-service y evaluation-service | servicios/assignment-service, servicios/evaluation-service | 11 | Kevin 7, Laura 3, Edward 1 |
+| SCRUM-45, 61 a 63 | user-service | servicios/user-service | 7 | Laura 4, Edward 3 |
+| SCRUM-46, 78, 79 | notification-service y email-service | servicios/notification-service, servicios/email-service | 13 | Edward 8, Laura 4, Kevin 1 |
+| SCRUM-47, 64 a 66 | api-gateway | infraestructura/api-gateway | 8 | Edward 6, Laura 2 |
+| SCRUM-49, 80 a 83 | Frontend web | frontend | 22 | Edward 19, Kevin 2, Laura 1 |
+| SCRUM-72, 84, 85 | history-service | servicios/history-service | 9 | Kevin 4, Edward 3, Laura 2 |
 | SCRUM-74, 87, 88 | Keycloak y entrada con nginx | infraestructura/keycloak, infraestructura/edge | 6 | Edward 4, Laura 2 |
-| SCRUM-92 | simulation-service | servicios/simulation-service | 10 | Kevin 4, Edward 3, Laura 3 |
-| SCRUM-93 | tracking-service | servicios/tracking-service | 8 | Laura 4, Edward 3, Kevin 1 |
+| SCRUM-92 | simulation-service | servicios/simulation-service | 11 | Edward 4, Kevin 4, Laura 3 |
+| SCRUM-93 | tracking-service | servicios/tracking-service | 9 | Edward 4, Laura 4, Kevin 1 |
 | SCRUM-105 | Hexagonal y DDD en evaluation-service | servicios/evaluation-service/src/main/java/co/unicauca/bancopreguntas/evaluation/adapter | 2 | Kevin 2 |
-| SCRUM-108 | Documentos de arquitectura y README | docs, README.md | 69 | Edward 43, Laura 19, Kevin 6 |
+| SCRUM-108 | Documentos de arquitectura y README | docs, README.md | 70 | Edward 44, Laura 19, Kevin 6 |
 
 La columna de commits cuenta todos los commits de la rama corte-3 que tocaron la carpeta, desde el primero. Los de las historias del segundo corte vienen heredados de corte-2.
 

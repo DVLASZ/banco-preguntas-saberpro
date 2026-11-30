@@ -17,19 +17,19 @@ le conecta una base de datos por el lado de afuera.
 
 ```
 Cliente (Postman, navegador, otro servicio)
-   │  HTTP + JSON
-   ▼
+   |  HTTP + JSON
+   v
 controller/   QuestionController      @RestController  /api/questions
-   │
+   |
 service/      IQuestionApiService, implementada por QuestionApiServiceImpl   (traduce entre JSON y dominio)
-   │
-   ▼  usa el servicio de dominio, sin conocer JPA
-modulo-preguntas: QuestionService  ──depende de──▶  QuestionRepository (puerto)
-                                                          ▲ implementa
-repository/  QuestionJpaAdapter  ──usa──▶  QuestionJpaRepository (Spring Data)
-                                                │
-model/       QuestionEntity (@Entity) ◀── QuestionMapper ──▶ Question (dominio)
-                                                │
+   |
+   v  usa el servicio de dominio, sin conocer JPA
+modulo-preguntas: QuestionService  --depende de-->  QuestionRepository (puerto)
+                                                          ^ implementa
+repository/  QuestionJpaAdapter  --usa-->  QuestionJpaRepository (Spring Data)
+                                                |
+model/       QuestionEntity (@Entity) <-- QuestionMapper --> Question (dominio)
+                                                |
                                           H2 (archivo ./data/)
 ```
 

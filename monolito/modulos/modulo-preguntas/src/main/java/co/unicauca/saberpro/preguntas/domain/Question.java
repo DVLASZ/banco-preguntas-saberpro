@@ -3,7 +3,7 @@ package co.unicauca.saberpro.preguntas.domain;
 /**
  * Entidad de dominio: una pregunta del banco de preguntas Saber Pro.
  *
- * <p>La entidad solo garantiza sus invariantes mínimas (identificador,
+ * <p>La entidad solo exige sus invariantes mínimas (identificador,
  * enunciado, opciones, respuesta A-D, estado, competencia, tema y
  * dificultad). Los demás campos de contenido (contexto, justificación,
  * bibliografía, subtema) y el autor son opcionales aquí: que una pregunta

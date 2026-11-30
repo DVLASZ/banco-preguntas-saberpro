@@ -63,7 +63,7 @@ class EvaluationApplicationServiceTest {
         return servicio.caso(preguntaId, new Observador("admin", true)).rondas().get(ronda - 1).estado();
     }
 
-    // ---------------------------------------------------------------- eventos de entrada
+    // eventos de entrada
 
     @Test
     @DisplayName("al enviarse una pregunta se abre el caso con una ronda pendiente, sin publicar nada")
@@ -141,7 +141,7 @@ class EvaluationApplicationServiceTest {
         assertThat(repositorio.guardados).isEqualTo(guardados);
     }
 
-    // ---------------------------------------------------------------- evaluar
+    // evaluar
 
     @Test
     @DisplayName("aprobar con todos publica las evaluaciones y review.completed APPROVED")
@@ -233,7 +233,7 @@ class EvaluationApplicationServiceTest {
                 .isInstanceOf(CasoNoEncontradoException.class);
     }
 
-    // ---------------------------------------------------------------- reapertura y rondas nuevas
+    // reapertura y rondas nuevas
 
     @Test
     @DisplayName("una reapertura cierra la ronda rechazada y las observaciones dejan de admitirse")
@@ -290,7 +290,7 @@ class EvaluationApplicationServiceTest {
         assertThat(servicio.caso("q-1", new Observador("admin", true)).rondas()).hasSize(1);
     }
 
-    // ---------------------------------------------------------------- consulta según quién mira
+    // consulta según quién mira
 
     @Test
     @DisplayName("el autor ve el detalle de la ronda rechazada con las observaciones de los revisores")

@@ -70,7 +70,7 @@ class AssignmentControllerTest {
         return caso;
     }
 
-    // ---------------------------------------------------------------- configuración
+    // configuración
 
     @Test
     @DisplayName("GET /config informa el mínimo (1) y el máximo configurado")
@@ -91,7 +91,7 @@ class AssignmentControllerTest {
                 .andExpect(jsonPath("$.codigo").value("NO_AUTENTICADO"));
     }
 
-    // ---------------------------------------------------------------- pendientes de asignación
+    // pendientes de asignación
 
     @Test
     @DisplayName("GET /pending-assignment lista las preguntas por asignar (ADMIN) con paginación desde 0")
@@ -126,7 +126,7 @@ class AssignmentControllerTest {
         verifyNoInteractions(servicio);
     }
 
-    // ---------------------------------------------------------------- asignar
+    // asignar
 
     @Test
     @DisplayName("POST /{id}/assignments asigna revisores y devuelve las rondas con sus revisores")
@@ -201,7 +201,7 @@ class AssignmentControllerTest {
                 .andExpect(jsonPath("$.codigo").value("OPERACION_NO_PERMITIDA"));
     }
 
-    // ---------------------------------------------------------------- bandeja del revisor
+    // bandeja del revisor
 
     @Test
     @DisplayName("GET /assigned devuelve la bandeja del revisor autenticado, por defecto las pendientes")

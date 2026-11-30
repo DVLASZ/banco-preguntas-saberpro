@@ -39,7 +39,7 @@ export interface ApiErrorBody {
   detalles?: string[];
 }
 
-// ---------------------------------------------------------------- preguntas
+// preguntas
 
 export interface CambioEstado {
   desde: EstadoPregunta | null;
@@ -87,7 +87,7 @@ export interface FiltroPreguntas {
   size?: number;
 }
 
-// ---------------------------------------------------------------- revisión
+// revisión
 
 export interface CasoPendiente {
   preguntaId: string;
@@ -157,7 +157,7 @@ export interface ResultadoEvaluacion {
   ronda: number;
 }
 
-// ---------------------------------------------------------------- usuarios
+// usuarios
 
 export interface Usuario {
   id: string;
@@ -177,7 +177,7 @@ export interface Yo {
   ultimoInicioDeSesion: string | null;
 }
 
-// ---------------------------------------------------------------- notificaciones e historial
+// notificaciones e historial
 
 export type TipoNotificacion =
   | 'REVISORES_ASIGNADOS'
@@ -240,7 +240,7 @@ export interface FiltroAuditoria {
   size?: number;
 }
 
-// ---------------------------------------------------------------- simulacros y seguimiento
+// simulacros y seguimiento
 
 /** Cuántas preguntas publicadas hay disponibles para armar simulacros (catalog-service). */
 export interface ResumenCatalogo {

@@ -54,7 +54,7 @@ public class HistoryApplicationService {
         return Set.copyOf(VISIBLES_PARA_EL_AUTOR);
     }
 
-    // ------------------------------------------------------------------ registro de eventos
+    // registro de eventos
 
     /** {@code question.submitted}: aprende el título y el autor de la pregunta y registra el envío. */
     public void alEnviarseUnaPregunta(EventoRecibido evento, String preguntaId, String autorId, String titulo, int version) {
@@ -114,7 +114,7 @@ public class HistoryApplicationService {
                 resumen, evento.detalles(), evento.ocurridaEn(), reloj.instant()));
     }
 
-    // ------------------------------------------------------------------ consultas
+    // consultas
 
     /**
      * El rastro de una pregunta tal como lo ve el observador: el administrador y los revisores de la pregunta

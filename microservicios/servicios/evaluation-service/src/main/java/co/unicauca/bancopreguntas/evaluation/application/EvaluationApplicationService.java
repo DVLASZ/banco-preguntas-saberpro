@@ -54,7 +54,7 @@ public class EvaluationApplicationService implements EvaluarPregunta, ConsultarR
         this.generadorDeId = generadorDeId;
     }
 
-    // ------------------------------------------------------------------ reacción a eventos
+    // reacción a eventos
 
     /**
      * Reacción a {@code question.submitted}: el autor envió una versión de la pregunta. Abre el caso si es la primera
@@ -133,7 +133,7 @@ public class EvaluationApplicationService implements EvaluarPregunta, ConsultarR
         return caso;
     }
 
-    // ------------------------------------------------------------------ operaciones del revisor
+    // operaciones del revisor
 
     /**
      * Un revisor envía su evaluación (HU-05). Publica {@code review.evaluation-submitted} y, si con ella se decide la
@@ -160,7 +160,7 @@ public class EvaluationApplicationService implements EvaluarPregunta, ConsultarR
         return resultado;
     }
 
-    // ------------------------------------------------------------------ consultas
+    // consultas
 
     /**
      * La revisión de una pregunta tal como la ve el observador: el administrador y los revisores ven todo; el autor, el

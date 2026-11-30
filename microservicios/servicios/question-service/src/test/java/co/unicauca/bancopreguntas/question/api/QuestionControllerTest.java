@@ -114,7 +114,7 @@ class QuestionControllerTest {
         return json.writeValueAsString(cuerpo);
     }
 
-    // ---------------------------------------------------------------- crear
+    // crear
 
     @Test
     @DisplayName("POST /api/questions crea la pregunta, responde 201 y la ubica con Location")
@@ -215,7 +215,7 @@ class QuestionControllerTest {
                 .andExpect(jsonPath("$.codigo").value("PETICION_INVALIDA"));
     }
 
-    // ---------------------------------------------------------------- listar
+    // listar
 
     @Test
     @DisplayName("GET /api/questions lista las del usuario con filtros y paginación base 0")
@@ -295,7 +295,7 @@ class QuestionControllerTest {
         mvc.perform(comoAutor(get("/api/questions/all"))).andExpect(status().isForbidden());
     }
 
-    // ---------------------------------------------------------------- consultar
+    // consultar
 
     @Test
     @DisplayName("GET /api/questions/{id} devuelve la pregunta con su historial de estados")
@@ -335,7 +335,7 @@ class QuestionControllerTest {
                 .andExpect(jsonPath("$.codigo").value("PREGUNTA_NO_ENCONTRADA"));
     }
 
-    // ---------------------------------------------------------------- modificar
+    // modificar
 
     @Test
     @DisplayName("PUT /api/questions/{id} modifica la pregunta")
@@ -373,7 +373,7 @@ class QuestionControllerTest {
                 .andExpect(jsonPath("$.codigo").value("OPERACION_NO_PERMITIDA"));
     }
 
-    // ---------------------------------------------------------------- ciclo de vida
+    // ciclo de vida
 
     @Test
     @DisplayName("POST /api/questions/{id}/submit envía la pregunta a revisión")
@@ -467,7 +467,7 @@ class QuestionControllerTest {
                 .andExpect(jsonPath("$.codigo").value("SERVICIO_NO_DISPONIBLE"));
     }
 
-    // ---------------------------------------------------------------- errores
+    // errores
 
     @Test
     @DisplayName("un error inesperado responde 500 sin filtrar detalles internos")

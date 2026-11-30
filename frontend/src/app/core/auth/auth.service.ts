@@ -64,7 +64,7 @@ export class AuthService {
     return roles.some((r) => mios.includes(r));
   }
 
-  // ------------------------------------------------------------------ inicio de sesión
+  // inicio de sesión
 
   /** Inicia sesión con el formulario. @throws ErrorDeAutenticacion si las credenciales no sirven */
   async iniciarSesion(usuario: string, clave: string): Promise<void> {
@@ -112,7 +112,7 @@ export class AuthService {
     this.guardar(await this.pedirToken(cuerpo));
   }
 
-  // ------------------------------------------------------------------ tokens
+  // tokens
 
   /** Un token de acceso vigente, renovándolo si está por vencer; `null` si ya no hay sesión. */
   async tokenVigente(): Promise<string | null> {
@@ -171,7 +171,7 @@ export class AuthService {
     }
   }
 
-  // ------------------------------------------------------------------ internos
+  // internos
 
   private base(): string {
     return `${this.config.keycloakUrl}/realms/${this.config.realm}`;

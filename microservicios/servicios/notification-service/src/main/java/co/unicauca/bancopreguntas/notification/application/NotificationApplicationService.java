@@ -53,7 +53,7 @@ public class NotificationApplicationService {
         this.generadorDeId = generadorDeId;
     }
 
-    // ------------------------------------------------------------------ reacción a eventos
+    // reacción a eventos
 
     /** {@code question.submitted}: recuerda el título y el autor para redactar los avisos siguientes. */
     public void alEnviarseUnaPregunta(String eventId, String preguntaId, String autorId, String titulo) {
@@ -137,7 +137,7 @@ public class NotificationApplicationService {
         notificar(info.autorId(), TipoNotificacion.PREGUNTA_PUBLICADA, ContextoDeAviso.de(info.titulo(), preguntaId));
     }
 
-    // ------------------------------------------------------------------ bandeja
+    // bandeja
 
     @Transactional(readOnly = true)
     public Pagina<Notificacion> bandeja(String usuarioId, boolean soloNoLeidas, int pagina, int tamano) {
@@ -172,7 +172,7 @@ public class NotificationApplicationService {
         return notificaciones.marcarTodasComoLeidas(usuarioId, reloj.instant());
     }
 
-    // ------------------------------------------------------------------ auxiliares
+    // auxiliares
 
     private Optional<String> administradorDe(String preguntaId) {
         return preguntas.buscar(preguntaId).map(InfoPregunta::administradorId).filter(id -> !id.isBlank());

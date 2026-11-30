@@ -83,7 +83,7 @@ public class JpaSimulacroRepository implements SimulacroRepository {
                 .stream().map(this::aDominio).toList();
     }
 
-    // ------------------------------------------------------------------ mapeo
+    // mapeo
 
     private static SimulationEntity nueva(Simulacro s) {
         SimulationEntity e = new SimulationEntity();

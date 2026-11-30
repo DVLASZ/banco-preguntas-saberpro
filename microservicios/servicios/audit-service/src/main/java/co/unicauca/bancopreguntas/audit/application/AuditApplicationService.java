@@ -34,7 +34,7 @@ public class AuditApplicationService {
         this.generadorDeId = generadorDeId;
     }
 
-    // ------------------------------------------------------------------ registro de eventos
+    // registro de eventos
 
     public void alEnviarseUnaPregunta(EventoRecibido evento, String preguntaId, String autorId, String titulo, int version) {
         registrar(evento, TipoEntrada.PREGUNTA_ENVIADA, preguntaId, autorId, Resumenes.preguntaEnviada(autorId, titulo, version));
@@ -85,7 +85,7 @@ public class AuditApplicationService {
                 evento.detalles(), evento.ocurridaEn(), reloj.instant()));
     }
 
-    // ------------------------------------------------------------------ consulta
+    // consulta
 
     /** La auditoría completa (incluidos los inicios de sesión), con filtros opcionales, lo más reciente primero. */
     @Transactional(readOnly = true)

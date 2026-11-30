@@ -60,7 +60,7 @@ public class AssignmentApplicationService {
         return maximoDeRevisores;
     }
 
-    // ------------------------------------------------------------------ reacción a eventos
+    // reacción a eventos
 
     /**
      * Reacción a {@code question.submitted}: el autor envió una versión de la pregunta. Abre el caso si es la
@@ -150,7 +150,7 @@ public class AssignmentApplicationService {
         }
     }
 
-    // ------------------------------------------------------------------ operaciones del administrador
+    // operaciones del administrador
 
     /**
      * El administrador asigna revisores a la ronda vigente (HU-04), o agrega más a una ronda en curso. Publica
@@ -166,7 +166,7 @@ public class AssignmentApplicationService {
         return caso;
     }
 
-    // ------------------------------------------------------------------ consultas
+    // consultas
 
     @Transactional(readOnly = true)
     public Pagina<CasoPendiente> pendientesDeAsignacion(int pagina, int tamano) {
@@ -192,7 +192,7 @@ public class AssignmentApplicationService {
         return repositorio.buscarPorPreguntaId(preguntaId).orElseThrow(() -> new CasoNoEncontradoException(preguntaId));
     }
 
-    // ------------------------------------------------------------------ auxiliares
+    // auxiliares
 
     private static ReviewersAssigned reviewersAssigned(CasoDeAsignacion caso, RondaDeAsignacion ronda,
                                                        List<String> revisores, String asignadoPor, boolean automatica) {

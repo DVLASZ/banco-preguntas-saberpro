@@ -81,7 +81,7 @@ button {
   outline-offset: 2px;
 }
 
-/* ------------------------------------------------------------------ páginas */
+/* páginas */
 
 .pagina {
   padding: 36px 32px 48px;
@@ -124,7 +124,7 @@ button {
   }
 }
 
-/* ------------------------------------------------------------------ superficies */
+/* superficies */
 
 .tarjeta {
   background: var(--superficie);
@@ -186,7 +186,7 @@ button {
   margin-bottom: 22px;
 }
 
-/* ------------------------------------------------------------------ botones */
+/* botones */
 
 .boton {
   display: inline-flex;
@@ -248,7 +248,7 @@ button {
   }
 }
 
-/* ------------------------------------------------------------------ formularios */
+/* formularios */
 
 .campo {
   display: flex;
@@ -330,7 +330,7 @@ input[type='checkbox'] {
   height: 16px;
 }
 
-/* ------------------------------------------------------------------ avisos */
+/* avisos */
 
 .aviso {
   display: flex;
@@ -378,7 +378,7 @@ input[type='checkbox'] {
   margin-top: 16px;
 }
 
-/* ------------------------------------------------------------------ tabla */
+/* tabla */
 
 .tabla {
   background: var(--superficie);
@@ -432,7 +432,7 @@ input[type='checkbox'] {
   }
 }
 
-/* ------------------------------------------------------------------ carga */
+/* carga */
 
 .esqueleto {
   border-radius: 8px;

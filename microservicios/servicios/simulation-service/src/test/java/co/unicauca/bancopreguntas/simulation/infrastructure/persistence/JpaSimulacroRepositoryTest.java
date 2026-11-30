@@ -76,7 +76,7 @@ class JpaSimulacroRepositoryTest {
                 preguntas, inicio);
     }
 
-    // ---------------------------------------------------------------- catálogo
+    // catálogo
 
     @Test
     @DisplayName("guarda una pregunta en el catálogo, la lee igual y actualiza la existente")
@@ -112,7 +112,7 @@ class JpaSimulacroRepositoryTest {
         assertThat(resumen.porDificultad()).containsKeys("BASICO", "AVANZADO");
     }
 
-    // ---------------------------------------------------------------- simulacros
+    // simulacros
 
     @Test
     @DisplayName("guarda un simulacro con sus preguntas y criterios y lo lee igual")

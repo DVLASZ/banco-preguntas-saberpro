@@ -256,7 +256,7 @@ class EvaluationServiceFlowTest {
         assertThat(docs.getBody().get("info").get("title").asText()).isEqualTo("evaluation-service");
     }
 
-    // ---------------------------------------------------------------- concurrencia
+    // concurrencia
 
     private List<ResponseEntity<JsonNode>> evaluarAlMismoTiempo(String q, List<String> revisores, String decision) throws Exception {
         ExecutorService pool = Executors.newFixedThreadPool(revisores.size());

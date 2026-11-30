@@ -254,7 +254,7 @@ class NotificationApplicationServiceTest {
         assertThat(servicio.noLeidas("autor-1")).isEqualTo(1);
     }
 
-    // ---------------------------------------------------------------- bandeja
+    // bandeja
 
     private void variasNotificaciones() {
         preguntaEnviada();

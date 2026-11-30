@@ -147,7 +147,7 @@ class ApiGatewayTest {
         }
     }
 
-    // ---------------------------------------------------------------- autenticación
+    // autenticación
 
     @Test
     @DisplayName("sin token, 401 con el formato de error común")
@@ -211,7 +211,7 @@ class ApiGatewayTest {
         });
     }
 
-    // ---------------------------------------------------------------- roles
+    // roles
 
     @Test
     @DisplayName("un autor no pasa a las operaciones del administrador, que ni llegan al servicio")
@@ -320,7 +320,7 @@ class ApiGatewayTest {
                 .expectStatus().isForbidden();
     }
 
-    // ---------------------------------------------------------------- público
+    // público
 
     @Test
     @DisplayName("la salud y los documentos Swagger de cada servicio son públicos")
@@ -338,7 +338,7 @@ class ApiGatewayTest {
         cliente.get().uri("/swagger-ui.html").exchange().expectStatus().is3xxRedirection();
     }
 
-    // ---------------------------------------------------------------- CORS e identificador
+    // CORS e identificador
 
     @Test
     @DisplayName("el navegador de la aplicación web puede hacer la consulta previa (CORS)")
@@ -389,7 +389,7 @@ class ApiGatewayTest {
         assertThat(RECIBIDAS.get(1).cabeceras().getFirst("X-Request-Id")).isEqualTo("mi-traza-1");
     }
 
-    // ---------------------------------------------------------------- resiliencia
+    // resiliencia
 
     @Test
     @DisplayName("una consulta GET que falla en una réplica se reintenta y el cliente no lo nota")

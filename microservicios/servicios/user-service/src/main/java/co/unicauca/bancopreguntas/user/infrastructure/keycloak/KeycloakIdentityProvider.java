@@ -43,7 +43,7 @@ public class KeycloakIdentityProvider implements IdentityProvider {
         this.reloj = reloj;
     }
 
-    // ------------------------------------------------------------------ usuarios
+    // usuarios
 
     @Override
     public List<UsuarioExterno> usuarios() {
@@ -82,7 +82,7 @@ public class KeycloakIdentityProvider implements IdentityProvider {
         }
     }
 
-    // ------------------------------------------------------------------ inicios de sesión
+    // inicios de sesión
 
     @Override
     public List<EventoDeSesion> eventosDeSesion(Instant desde) {
@@ -108,7 +108,7 @@ public class KeycloakIdentityProvider implements IdentityProvider {
         return resultado;
     }
 
-    // ------------------------------------------------------------------ acceso a Keycloak
+    // acceso a Keycloak
 
     private JsonNode administracion(String ruta, Object... variables) {
         String url = propiedades.baseUrl() + "/admin/realms/" + propiedades.realm() + ruta;

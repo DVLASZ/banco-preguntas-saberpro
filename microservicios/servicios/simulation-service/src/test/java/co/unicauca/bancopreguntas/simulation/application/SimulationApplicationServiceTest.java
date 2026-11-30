@@ -55,7 +55,7 @@ class SimulationApplicationServiceTest {
         return servicio.iniciar("estudiante1", Preguntas.criterios(cantidad, 30));
     }
 
-    // ---------------------------------------------------------------- catálogo
+    // catálogo
 
     @Test
     @DisplayName("una pregunta publicada entra al catálogo y un evento repetido no la duplica")
@@ -111,7 +111,7 @@ class SimulationApplicationServiceTest {
         assertThat(resumen.porDificultad()).containsEntry("BASICO", 6).containsEntry("AVANZADO", 1);
     }
 
-    // ---------------------------------------------------------------- generar
+    // generar
 
     @Test
     @DisplayName("genera un simulacro con la cantidad pedida y el tiempo corriendo")
@@ -159,7 +159,7 @@ class SimulationApplicationServiceTest {
         assertThatThrownBy(() -> iniciar(11)).isInstanceOf(CriteriosInvalidosException.class).hasMessageContaining("10");
     }
 
-    // ---------------------------------------------------------------- responder y finalizar
+    // responder y finalizar
 
     @Test
     @DisplayName("responder guarda la respuesta y descuenta el tiempo")
@@ -210,7 +210,7 @@ class SimulationApplicationServiceTest {
         assertThat(eventos.publicados()).hasSize(1);
     }
 
-    // ---------------------------------------------------------------- tiempo
+    // tiempo
 
     @Test
     @DisplayName("responder con el tiempo agotado cierra y califica el simulacro y rechaza la respuesta")
@@ -262,7 +262,7 @@ class SimulationApplicationServiceTest {
         assertThat(eventos.publicados()).hasSize(1);
     }
 
-    // ---------------------------------------------------------------- acceso
+    // acceso
 
     @Test
     @DisplayName("un estudiante no consulta, contesta ni finaliza el simulacro de otro")
@@ -290,7 +290,7 @@ class SimulationApplicationServiceTest {
         assertThatThrownBy(() -> servicio.obtener("no-existe", "estudiante1", false)).isInstanceOf(SimulacroNoEncontradoException.class);
     }
 
-    // ---------------------------------------------------------------- listado
+    // listado
 
     @Test
     @DisplayName("mis simulacros salen paginados, el más reciente primero, y solo los míos")

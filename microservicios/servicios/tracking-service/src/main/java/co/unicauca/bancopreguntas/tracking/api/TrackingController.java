@@ -40,7 +40,7 @@ public class TrackingController {
         this.seguimiento = seguimiento;
     }
 
-    // ------------------------------------------------------------------ el estudiante
+    // el estudiante
 
     @GetMapping("/me/history")
     @Operation(summary = "Mi historial de simulacros, el más reciente primero (RF-25). Rol STUDENT.")
@@ -67,7 +67,7 @@ public class TrackingController {
         return StrengthsResponse.de(seguimiento.competencias(usuario.id()), seguimiento.umbrales());
     }
 
-    // ------------------------------------------------------------------ docentes y coordinadores
+    // docentes y coordinadores
 
     @GetMapping("/students/{estudianteId}/history")
     @Operation(summary = "Historial de simulacros de un estudiante. Roles TEACHER o ADMIN.")

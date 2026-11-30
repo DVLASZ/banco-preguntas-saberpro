@@ -59,7 +59,7 @@ public class SimulationApplicationService {
         this.maximoDePreguntas = maximoDePreguntas;
     }
 
-    // ------------------------------------------------------------------ reacción a eventos
+    // reacción a eventos
 
     /** {@code question.published}: agrega la pregunta al catálogo (o actualiza su copia si la versión es más nueva). */
     public void alPublicarseUnaPregunta(String eventId, PreguntaDeCatalogo pregunta) {
@@ -85,7 +85,7 @@ public class SimulationApplicationService {
         }
     }
 
-    // ------------------------------------------------------------------ simulacros
+    // simulacros
 
     /**
      * Genera un simulacro aleatorio con preguntas publicadas (RF-21 y RF-22) y empieza a contar el tiempo (RF-23).
@@ -172,7 +172,7 @@ public class SimulationApplicationService {
         return vencidos.size();
     }
 
-    // ------------------------------------------------------------------ auxiliares
+    // auxiliares
 
     private Simulacro buscar(String id) {
         return simulacros.buscar(id).orElseThrow(() -> new SimulacroNoEncontradoException(id));

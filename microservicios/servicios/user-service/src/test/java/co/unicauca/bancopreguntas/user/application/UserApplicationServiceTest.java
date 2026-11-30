@@ -43,7 +43,7 @@ class UserApplicationServiceTest {
                 Set.of(roles), activo);
     }
 
-    // ---------------------------------------------------------------- usuarios
+    // usuarios
 
     @Test
     @DisplayName("la primera sincronización crea los usuarios de Keycloak")
@@ -130,7 +130,7 @@ class UserApplicationServiceTest {
         assertThat(cursor.valor).isEqualTo(T0);
     }
 
-    // ---------------------------------------------------------------- sesiones
+    // sesiones
 
     private static EventoDeSesion exito(String usuario, int segundos) {
         return new EventoDeSesion(T0.plusSeconds(segundos), true, usuario, "10.0.0.1", null);
@@ -213,7 +213,7 @@ class UserApplicationServiceTest {
         assertThat(keycloak.ultimaConsultaDesde).isNull();
     }
 
-    // ---------------------------------------------------------------- consultas
+    // consultas
 
     @Test
     @DisplayName("lista los revisores activos para elegirlos")

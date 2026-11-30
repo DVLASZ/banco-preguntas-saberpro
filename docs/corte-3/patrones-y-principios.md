@@ -18,7 +18,7 @@ dominio se suman, que son los que pide la arquitectura hexagonal con DDD.
 | Comportamiento | Template Method | `validation-service` |
 | Comportamiento | Observer | Eventos por RabbitMQ en todos los servicios |
 
-El Strategy de los simulacros es de este corte: el estudiante pide preguntas al azar, y si mañana se quisiera otra manera de escoger, como priorizar las
+El Strategy de los simulacros es de este corte: el estudiante pide preguntas al azar, y si mañana se quisiera otra manera de escoger, como dar prioridad a las
 que menos acierta, es una clase nueva que implementa `SelectorDePreguntas`.
 
 ## Patrones de arquitectura y de dominio

@@ -33,7 +33,7 @@ x-service-env: &service-env
   EUREKA_URL: http://discovery-server:8761/eureka
 
 services:
-  # ------------------------------------------------------------------ bases de datos
+  # bases de datos
   postgres-user:
     <<: *postgres
     container_name: bp-postgres-user
@@ -166,7 +166,7 @@ services:
     volumes:
       - tracking-data:/var/lib/postgresql/data
 
-  # ------------------------------------------------------------------ infraestructura
+  # infraestructura
   rabbitmq:
     image: rabbitmq:3.13-management-alpine
     container_name: bp-rabbitmq
@@ -228,7 +228,7 @@ services:
       retries: 12
       start_period: 30s
 
-  # ------------------------------------------------------------------ servicios
+  # servicios
   user-service:
     build:
       context: .

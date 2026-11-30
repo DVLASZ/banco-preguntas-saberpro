@@ -56,7 +56,7 @@ export function codigoCorto(id: string): string {
   return 'SP-' + id.replace(/-/g, '').slice(0, 4).toUpperCase();
 }
 
-// ---------------------------------------------------------------- notificaciones
+// notificaciones
 
 export const NOTIFICACIONES: Record<TipoNotificacion, { icono: string; tono: Tono; grupo: 'revision' | 'sistema'; titulo: string }> = {
   REVISORES_ASIGNADOS: { icono: 'usuarios', tono: 'azul', grupo: 'revision', titulo: 'Revisores asignados' },
@@ -69,7 +69,7 @@ export const NOTIFICACIONES: Record<TipoNotificacion, { icono: string; tono: Ton
   RESULTADO_DE_REVISION: { icono: 'escudo-ok', tono: 'verde', grupo: 'revision', titulo: 'Revisión terminada' },
 };
 
-// ---------------------------------------------------------------- historial
+// historial
 
 export const ENTRADAS: Record<TipoEntrada, { icono: string; tono: Tono; texto: string }> = {
   PREGUNTA_ENVIADA: { icono: 'enviar', tono: 'ambar', texto: 'Envío a revisión' },
@@ -86,7 +86,7 @@ export const ENTRADAS: Record<TipoEntrada, { icono: string; tono: Tono; texto: s
 
 export const OPCIONES_TIPO_ENTRADA = (Object.keys(ENTRADAS) as TipoEntrada[]).map((valor) => ({ valor, texto: ENTRADAS[valor].texto }));
 
-// ---------------------------------------------------------------- fechas
+// fechas
 
 const formatoDia = new Intl.DateTimeFormat('es-CO', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'America/Bogota' });
 const formatoDiaCorto = new Intl.DateTimeFormat('es-CO', { day: 'numeric', month: 'short', timeZone: 'America/Bogota' });
@@ -140,7 +140,7 @@ export function diaRelativo(iso: string, ahora: Date = new Date()): string {
   return largo;
 }
 
-// ---------------------------------------------------------------- simulacros y seguimiento
+// simulacros y seguimiento
 
 export const TENDENCIAS: Record<string, { texto: string; tono: Tono }> = {
   MEJORANDO: { texto: 'Mejorando', tono: 'verde' },

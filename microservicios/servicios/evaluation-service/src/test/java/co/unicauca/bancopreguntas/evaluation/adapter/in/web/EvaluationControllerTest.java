@@ -73,7 +73,7 @@ class EvaluationControllerTest {
         return caso;
     }
 
-    // ---------------------------------------------------------------- consultar una revisión
+    // consultar una revisión
 
     private static VistaDelCaso vista() {
         return new VistaDelCaso("Q-1", "autor-1", "Observer", "INGLES", List.of(
@@ -126,7 +126,7 @@ class EvaluationControllerTest {
         verifyNoInteractions(servicio);
     }
 
-    // ---------------------------------------------------------------- evaluar
+    // evaluar
 
     @Test
     @DisplayName("POST /{id}/evaluations envía la evaluación e informa si decidió la ronda")
