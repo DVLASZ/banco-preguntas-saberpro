@@ -31,7 +31,7 @@ que menos acierta, es una clase nueva que implementa `SelectorDePreguntas`.
 | Servicio de dominio | Una regla que no pertenece a una sola entidad | `PoliticaDeDecision` y `Unanimidad` |
 | Repositorio | Esconder cómo se guarda un agregado | `EvaluationRepository`, que implementa `JpaEvaluationRepository` |
 | Evento de dominio | Avisar a otros servicios sin conocerlos | `EvaluationSubmitted` y `ReviewCompleted` |
-| Outbox transaccional | Que el evento y el cambio se guarden juntos | `lifecycle-service` y `simulation-service` |
+| Outbox transaccional | Que el evento y el cambio se guarden juntos | `bp-platform`, usado por assignment, evaluation, lifecycle, notification, question, simulation y user |
 | Consumidor idempotente | Que un evento repetido no se procese dos veces | `ProcessedEvents` en los servicios que escuchan |
 | API Gateway | Una sola entrada con seguridad, circuit breaker y reintentos | `api-gateway` |
 

@@ -5,12 +5,13 @@ solo lugar cómo funciona y qué rol puede hacer qué. El detalle de la implemen
 
 ## Cómo se entra
 
-El frontend no guarda contraseñas ni las ve. Redirige a Keycloak con el flujo de código de autorización y PKCE (S256). Keycloak devuelve un JWT firmado
-con los roles del usuario y de ahí en adelante cada petición lleva ese token.
+El frontend tiene dos formas de entrar. El formulario de la aplicación manda usuario y contraseña al endpoint de tokens de Keycloak. El acceso
+institucional redirige a Keycloak con el flujo de código de autorización y PKCE (S256). En los dos casos Keycloak devuelve un JWT firmado con los roles
+del usuario, el frontend no guarda la contraseña y de ahí en adelante cada petición lleva ese token.
 
 ![Inicio de sesión y autorización](img/diagramas/seguridad-login-y-autorizacion.png)
 
-El token dura 15 minutos. El cliente de la aplicación (`bancopreguntas-web`) es público y solo acepta PKCE; no tiene secreto que se pueda filtrar.
+El token dura 15 minutos. El cliente de la aplicación (`bancopreguntas-web`) es público, así que no tiene secreto que se pueda filtrar. Acepta el flujo de código con PKCE y, para el formulario, el envío de usuario y contraseña.
 
 ## Dos barreras
 

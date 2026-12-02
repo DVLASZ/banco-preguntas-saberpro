@@ -52,9 +52,9 @@ rúbrica y tres más completan el catálogo); cada fila indica las clases reales
 
 ### Facade · `api-gateway`
 
-- Problema: el frontend no debe conocer diez servicios, sus direcciones ni sus réplicas.
+- Problema: el frontend no debe conocer los doce servicios, sus direcciones ni sus réplicas.
 - Solución: el gateway expone una sola interfaz bajo `/api`, resuelve los servicios por Eureka, valida el JWT,
-  aplica la tabla de roles y protege con circuit breaker, reintentos y bulkhead (documento 08).
+  aplica la tabla de roles y protege con circuit breaker, reintentos y bulkhead.
 - Prueba: las 25 pruebas de `api-gateway`.
 
 ### Strategy · `PoliticaDeDecision`
@@ -97,7 +97,7 @@ rúbrica y tres más completan el catálogo); cada fila indica las clases reales
 
 ### Observer · eventos por RabbitMQ
 
-- Problema: `lifecycle-service` no debe llamar directamente a revisión, notificaciones, historial y catálogo cada vez
+- Problema: `lifecycle-service` no debe llamar directamente a revisión, notificaciones, historial y simulacros cada vez
   que cambia una pregunta.
 - Solución: el servicio publica un evento (sujeto) en el exchange `bancopreguntas.events`; cada interesado tiene
   su cola y su `@RabbitListener` (observador). Agregar un observador nuevo, como `audit-service`, no cambia al

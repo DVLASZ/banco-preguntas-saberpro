@@ -73,5 +73,5 @@ servicio, balanceo y descubrimiento) es el que hace posible ese escalado en un e
 ## Tolerancia a fallos (extra)
 
 Verificado a mano: detener una réplica del gateway o de un servicio no interrumpe el servicio; detener RabbitMQ no
-impide guardar ni enviar a revisión (Outbox, ver [08](08-implementacion-seguridad-y-resiliencia.md)); un servicio
+impide guardar ni enviar a revisión (patrón Outbox); un servicio
 caído devuelve `503` inmediato por el circuit breaker en lugar de dejar al usuario esperando.

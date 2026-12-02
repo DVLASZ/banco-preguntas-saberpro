@@ -43,20 +43,16 @@ Como autor de preguntas quiero crear una pregunta de selección múltiple con
 
 Criterios de aceptación
 
-1. Con todos los campos obligatorios diligenciados (contexto, pregunta, opciones,
-   respuesta correcta, justificación, competencia, tema, nivel) y clic en Guardar,
-   la pregunta queda en "Borrador" con mensaje de confirmación.
+1. Con todos los campos obligatorios diligenciados (contexto, pregunta, opciones, respuesta correcta, justificación, competencia, tema, nivel) y clic en Guardar, la pregunta queda en "Borrador" con mensaje de confirmación.
 2. Si falta un campo obligatorio, se resaltan los campos vacíos.
-3. Si no cumple una regla estructural (sin contexto, sin las cuatro opciones, más de
-   una respuesta marcada, o usa "todas/ninguna de las anteriores"), no se guarda y se
-   muestra el error.
+3. Si no cumple una regla estructural (sin contexto, sin las cuatro opciones, más de una respuesta marcada, o usa "todas/ninguna de las anteriores"), no se guarda y se muestra el error.
 4. Al cancelar se pide confirmación antes de descartar lo escrito.
 
 Reglas de validación estructural (RF-08 a RF-13). Cada una es una clase
 independiente (ValidationRule) y el QuestionValidator las ejecuta todas para
 mostrarle al autor lo que debe corregir de una sola vez:
 
-**Tabla 2.** HU-01: Crear pregunta de selección múltiple.
+**Tabla 2.** Reglas de validación estructural (HU-01).
 
 | Regla | Requisito | Clase |
 |---|---|---|
@@ -75,11 +71,8 @@ Como autor de preguntas quiero cambiar el estado de mis preguntas a
 
 Criterios de aceptación
 
-1. Si la pregunta está en "Borrador" y pasa la validación estructural, al hacer clic
-   en Enviar a revisión el estado cambia a "Pendiente de revisión" (color amarillo en
-   el listado).
-2. Si la pregunta no pasa la validación estructural, no se cambia el estado y se
-   indica al autor qué corregir.
+1. Si la pregunta está en "Borrador" y pasa la validación estructural, al hacer clic en Enviar a revisión el estado cambia a "Pendiente de revisión" (color amarillo en el listado).
+2. Si la pregunta no pasa la validación estructural, no se cambia el estado y se indica al autor qué corregir.
 3. Antes de aplicar el cambio aparece un diálogo de confirmación.
 4. Al cancelar el diálogo, la pregunta sigue en "Borrador".
 
@@ -95,14 +88,10 @@ para poder verlas o editarlas más adelante.
 
 Criterios de aceptación
 
-1. Con al menos una pregunta creada, al entrar a "Mis preguntas" se muestra la tabla
-   paginada de a 10 (también se puede ver de a 5 o de a 20).
-2. Al seleccionar estado y/o competencia, o escribir un texto (nombre, tema, subtema o
-   pregunta), y dar clic en Buscar, la tabla se actualiza según los filtros.
-3. Si los filtros no coinciden con ninguna pregunta, se muestra "No se encontraron
-   preguntas" y la opción de limpiar filtros.
-4. Solo se puede editar una pregunta si está en "Borrador"; en otros estados solo se
-   puede ver.
+1. Con al menos una pregunta creada, al entrar a "Mis preguntas" se muestra la tabla paginada de a 10 (también se puede ver de a 5 o de a 20).
+2. Al seleccionar estado y/o competencia, o escribir un texto (nombre, tema, subtema o pregunta), y dar clic en Buscar, la tabla se actualiza según los filtros.
+3. Si los filtros no coinciden con ninguna pregunta, se muestra "No se encontraron preguntas" y la opción de limpiar filtros.
+4. Solo se puede editar una pregunta si está en "Borrador"; en otros estados solo se puede ver.
 
 #### HU-04: Asignar revisor a preguntas pendientes de revisión
 
@@ -112,14 +101,10 @@ revisores, el sistema envía un correo para notificarlos (simulado).
 
 Criterios de aceptación
 
-1. Al entrar a "Asignación de Revisores" se muestran las preguntas "Pendiente de
-   revisión" con su autor.
-2. Con una pregunta y al menos un revisor seleccionado, al hacer clic en Asignar se
-   guarda el revisor, la pregunta pasa a "En revisión" y se notifica (simulado).
-3. Si no se marcó ningún revisor, se muestra el mensaje "Debe seleccionar al menos un
-   revisor".
-4. El autor de la pregunta no se ofrece como revisor (no aparece en la lista de
-   revisores disponibles).
+1. Al entrar a "Asignación de Revisores" se muestran las preguntas "Pendiente de revisión" con su autor.
+2. Con una pregunta y al menos un revisor seleccionado, al hacer clic en Asignar se guarda el revisor, la pregunta pasa a "En revisión" y se notifica (simulado).
+3. Si no se marcó ningún revisor, se muestra el mensaje "Debe seleccionar al menos un revisor".
+4. El autor de la pregunta no se ofrece como revisor (no aparece en la lista de revisores disponibles).
 
 ### 1.2 Segunda iteración
 
@@ -133,8 +118,7 @@ para que otros docentes las revisen.
 2. Se pueden asignar mínimo 1 y máximo 3 revisores; con 0 o más de 3 no se guarda y se muestra el motivo.
 3. El autor de la pregunta nunca aparece entre los revisores disponibles y no se repite un revisor.
 4. Al asignar, la pregunta pasa automáticamente a "En revisión".
-5. Cada revisor asignado recibe una notificación en su bandeja y un correo (simulado), y el autor recibe el
-   aviso de que su pregunta entró en revisión.
+5. Cada revisor asignado recibe una notificación en su bandeja y un correo (simulado), y el autor recibe el aviso de que su pregunta entró en revisión.
 
 #### HU-05 · Evaluar preguntas asignadas (nueva)
 
@@ -142,18 +126,11 @@ Como revisor quiero listar las preguntas que me asignó el administrador para le
 y cambiar el estado a Aprobada o Rechazada.
 
 1. El revisor ve solo las preguntas que tiene asignadas y pendientes de evaluar.
-2. Puede abrir una pregunta, leerla completa y registrar su evaluación: decisión (aprobar o rechazar) y
-   observaciones.
-3. Las observaciones de todos los revisores de la misma pregunta son visibles entre ellos, para llegar a
-   un consenso. No hay puntaje rígido; se aplica el criterio libre del comité.
-4. La pregunta se aprueba solo si todos los revisores asignados aprueban (unanimidad). Con un solo
-   rechazo la ronda se cierra y la pregunta queda en estado Rechazada (decisión de los docentes, consulta 29); las
-   observaciones que lleguen después se guardan marcadas como tardías.
+2. Puede abrir una pregunta, leerla completa y registrar su evaluación: decisión (aprobar o rechazar) y observaciones.
+3. Las observaciones de todos los revisores de la misma pregunta son visibles entre ellos, para llegar a un consenso. No hay puntaje rígido; se aplica el criterio libre del comité.
+4. La pregunta se aprueba solo si todos los revisores asignados aprueban (unanimidad). Con un solo rechazo la ronda se cierra y la pregunta queda en estado Rechazada (decisión de los docentes, consulta 29); las observaciones que lleguen después se guardan marcadas como tardías.
 5. El autor puede leer las observaciones de los revisores en el detalle de su pregunta.
-6. Se notifica a los implicados (bandeja y correo simulado): al revisor, su asignación; al administrador que
-   asignó, cada evaluación recibida; al autor, el resultado con las observaciones; y al administrador y a los
-   revisores que evaluaron, el resultado de la revisión. Detalle en
-   [notificaciones y correos](../corte-2/anexos/notificaciones-y-correos.md).
+6. Se notifica a los implicados (bandeja y correo simulado): al revisor, su asignación; al administrador que asignó, cada evaluación recibida; al autor, el resultado con las observaciones; y al administrador y a los revisores que evaluaron, el resultado de la revisión. Detalle en [notificaciones y correos](../corte-2/anexos/notificaciones-y-correos.md).
 7. Una vez enviada, la evaluación queda en el historial y no se borra físicamente.
 
 ### 1.3 Tercera iteración
@@ -162,8 +139,7 @@ La HU-06 es la historia nueva del tercer corte. Los criterios son estos:
 
 1. El autor ve las rondas de revisión de su pregunta, con la decisión y las observaciones de cada revisor.
 2. Ve la línea de tiempo de la pregunta: envíos, reaperturas, asignaciones, evaluaciones, resultados y publicación.
-3. Una pregunta rechazada se puede reabrir: vuelve a Borrador como una versión nueva, se corrige y se envía de nuevo, lo que abre una ronda nueva con
-   los mismos revisores.
+3. Una pregunta rechazada se puede reabrir: vuelve a Borrador como una versión nueva, se corrige y se envía de nuevo, lo que abre una ronda nueva con los mismos revisores.
 4. Recibe una notificación por cada cambio relevante: resultado, observación tardía y publicación.
 5. Nada se borra: cada ronda y cada evaluación quedan en el historial.
 
@@ -171,7 +147,7 @@ Los criterios de HU-06 los comprueba el recorrido funcional con tokens reales (s
 seguimiento académico, que los docentes ubicaron en el tercer corte aunque los entregables no los listan como requisito. Están en simulation-service y
 tracking-service y cubren los requisitos RF-21 a RF-28:
 
-**Tabla 3.** Del documento.
+**Tabla 3.** Requisitos de simulacros y seguimiento (RF-21 a RF-28).
 
 | Requisito | Qué dice | Dónde se cumple |
 |---|---|---|
@@ -200,7 +176,7 @@ La planificación se lleva en Jira, proyecto SCRUM, en un solo tablero con tres 
 ### 2.1 Sprint 1
 
 
-**Tabla 5.** Del documento.
+**Tabla 5.** Historias del Sprint 1.
 
 | Historia | Descripción | Puntos | Responsable |
 |---|---|---|---|
@@ -224,7 +200,7 @@ criterios de aceptación).
 El Sprint 2 reúne once historias y sus subtareas. Lo obligatorio del segundo corte tiene prioridad alta y las adiciones tienen prioridad baja y quedan en el backlog.
 
 
-**Tabla 6.** Del documento.
+**Tabla 6.** Historias del Sprint 2.
 
 | Clave | Historia | Prioridad | Responsable | Subtareas |
 |---|---|---|---|---|
@@ -244,7 +220,7 @@ El Sprint 2 reúne once historias y sus subtareas. Lo obligatorio del segundo co
 Cada integrante responde por servicios completos, y su trabajo queda registrado con su autoría en los commits
 del repositorio y como asignación en Jira.
 
-**Tabla 7.** Del documento.
+**Tabla 7.** Responsabilidad de cada integrante en el Sprint 2.
 
 | Integrante | Responsabilidad |
 |---|---|
@@ -399,8 +375,8 @@ La razón es que el caso de evaluación recibe la política como parámetro (pat
 
 - Cada servicio tiene su propia base de datos y solo se comunica con otros por eventos o por una llamada REST puntual, así que un cambio no se propaga.
 - ArchUnit comprueba en cada servicio que el dominio no dependa de Spring, de JPA ni de la mensajería. En evaluation-service comprueba también el hexágono completo.
-- Las pruebas de cada clase del dominio avisan si un cambio rompe una regla. La cobertura está en [cobertura de pruebas](cobertura-de-pruebas.md).
-- Los patrones que hacen posibles estos cambios están en [patrones y principios](patrones-y-principios.md).
+- Las pruebas de cada clase del dominio avisan si un cambio rompe una regla. La cobertura está en la sección 7.
+- Los patrones que hacen posibles estos cambios están en la sección 6.
 
 
 ### 3.2 Escalabilidad
@@ -413,7 +389,7 @@ del primer corte se mantiene gracias a la separación en servicios y a la comuni
 
 #### Escenario de calidad
 
-**Tabla 15.** Escenario de calidad.
+**Tabla 15.** Escenario de calidad de escalabilidad.
 
 | Elemento | Contenido |
 |---|---|
@@ -485,7 +461,7 @@ servicio, balanceo y descubrimiento) es el que hace posible ese escalado en un e
 #### Tolerancia a fallos (extra)
 
 Verificado a mano: detener una réplica del gateway o de un servicio no interrumpe el servicio; detener RabbitMQ no
-impide guardar ni enviar a revisión (Outbox, ver [08](../corte-2/08-implementacion-seguridad-y-resiliencia.md)); un servicio
+impide guardar ni enviar a revisión (patrón Outbox); un servicio
 caído devuelve 503 inmediato por el circuit breaker en lugar de dejar al usuario esperando.
 
 
@@ -552,12 +528,13 @@ Una prueba de arquitectura con ArchUnit falla el build si alguien rompe esa form
 ![Agregado de evaluation-service](img/diagramas/agregado-evaluation-service.png)
 
 **Figura 12.** Nivel 4: el agregado de evaluation-service, con sus entidades y objetos de valor.
+
 Los términos del dominio son los mismos en el negocio, en el código y en las pruebas:
 
 
 Estas son las palabras que usan el negocio, el código y las pruebas. Cada término es el nombre de una clase o de un método.
 
-**Tabla 18.** Del documento.
+**Tabla 18.** Lenguaje ubicuo de evaluation-service.
 
 | Término | Qué significa | En el código |
 |---|---|---|
@@ -574,7 +551,7 @@ Estas son las palabras que usan el negocio, el código y las pruebas. Cada térm
 Las reglas del negocio viven dentro del agregado y cada una tiene su prueba:
 
 
-**Tabla 19.** Del documento.
+**Tabla 19.** Reglas del negocio y la prueba de cada una.
 
 | Regla | Quién la hace cumplir | Dónde se prueba |
 |---|---|---|
@@ -595,12 +572,14 @@ Que sean de 1 a 3 revisores lo hace cumplir assignment-service, que es quien los
 
 ### 4.4 Seguridad: Keycloak y JWT
 
-El tercer corte pide autenticación y autorización con tokens JWT y un sistema externo. Usamos Keycloak 26. El frontend no guarda contraseñas ni las ve: redirige a Keycloak con el flujo de código
-de autorización y PKCE, Keycloak devuelve un JWT firmado con los roles del usuario y de ahí en adelante cada petición lleva ese token, que dura 15 minutos.
+El tercer corte pide autenticación y autorización con tokens JWT y un sistema externo. Usamos Keycloak 26. El frontend tiene dos formas de entrar: el formulario
+de la aplicación manda usuario y contraseña al endpoint de tokens de Keycloak, y el acceso institucional redirige a Keycloak con el flujo de código de autorización
+y PKCE. En los dos casos Keycloak devuelve un JWT firmado con los roles del usuario, el frontend no guarda la contraseña y de ahí en adelante cada petición lleva
+ese token, que dura 15 minutos.
 
 ![Inicio de sesión y autorización](img/diagramas/seguridad-login-y-autorizacion.png)
 
-**Figura 13.** Secuencia del inicio de sesión y de la autorización de una petición.
+**Figura 13.** Secuencia del acceso institucional con PKCE y de la autorización de una petición.
 
 La autorización se revisa dos veces, como acordamos con los docentes. El gateway aplica una tabla de reglas, de método y camino contra roles, y si el token no tiene el rol la petición no pasa. Después
 cada servicio vuelve a validar la firma y el emisor del token con la clave pública de Keycloak y exige el rol de la operación, de modo que si el gateway tuviera un error el servicio no abre la operación.
@@ -712,7 +691,7 @@ Están implementados nueve patrones GoF, con sus clases y pruebas, y los patrone
 
 ### 6.1 Patrones GoF
 
-**Tabla 22.** Del documento.
+**Tabla 22.** Patrones GoF implementados.
 
 | Tipo | Patrón | Dónde (clases reales) | Servicio |
 |---|---|---|---|
@@ -729,94 +708,65 @@ Están implementados nueve patrones GoF, con sus clases y pruebas, y los patrone
 
 #### Builder · Question.Builder
 
-- Problema: una pregunta tiene más de quince campos (contexto, enunciado, cuatro opciones, justificación,
-  competencia, tema, estado, versión, fechas...). Un constructor con tantos parámetros es ilegible y propenso a errores.
-- Solución: Question.builder() arma el objeto campo por campo y valida al construir. Question es inmutable:
-  cada cambio de estado (conEstado, reabrir) devuelve una instancia nueva.
+- Problema: una pregunta tiene más de quince campos (contexto, enunciado, cuatro opciones, justificación, competencia, tema, estado, versión, fechas...). Un constructor con tantos parámetros es ilegible y propenso a errores.
+- Solución: Question.builder() arma el objeto campo por campo y valida al construir. Question es inmutable: cada cambio de estado (conEstado, reabrir) devuelve una instancia nueva.
 - Prueba: QuestionTransicionTest, QuestionTest.
 
 #### Factory Method · CreadorDeAviso
 
-- Problema: cada evento genera un aviso distinto (asignación a un revisor, aprobación, rechazo, observación
-  tardía, publicación) con su propio asunto y cuerpo. Un if por tipo dentro del servicio de aplicación lo obliga a
-  conocer todos los textos y cambiar cada vez que se agrega uno.
-- Solución: CreadorDeAviso es la clase creadora. Define la operación crear(...), que arma la Notificacion,
-  y declara el método fábrica crearMensaje(ContextoDeAviso), que cada subclase implementa para fabricar su
-  Mensaje. CreadoresDeAviso.para(tipo) entrega el creador que corresponde a cada TipoNotificacion.
-  NotificationApplicationService no conoce ninguna clase concreta.
-- Para agregar un tipo de aviso nuevo: una subclase, un valor en TipoNotificacion y su registro; el servicio
-  de aplicación no cambia (principio abierto/cerrado).
-- Prueba: CreadoresDeAvisoTest (17 pruebas, entre ellas una por cada tipo de notificación, que falla si falta
-  un creador).
+- Problema: cada evento genera un aviso distinto (asignación a un revisor, aprobación, rechazo, observación tardía, publicación) con su propio asunto y cuerpo. Un if por tipo dentro del servicio de aplicación lo obliga a conocer todos los textos y cambiar cada vez que se agrega uno.
+- Solución: CreadorDeAviso es la clase creadora. Define la operación crear(...), que arma la Notificacion, y declara el método fábrica crearMensaje(ContextoDeAviso), que cada subclase implementa para fabricar su Mensaje. CreadoresDeAviso.para(tipo) entrega el creador que corresponde a cada TipoNotificacion. NotificationApplicationService no conoce ninguna clase concreta.
+- Para agregar un tipo de aviso nuevo: una subclase, un valor en TipoNotificacion y su registro; el servicio de aplicación no cambia (principio abierto/cerrado).
+- Prueba: CreadoresDeAvisoTest (17 pruebas, entre ellas una por cada tipo de notificación, que falla si falta un creador).
 
 #### Adapter · puertos y adaptadores
 
 - Problema: el dominio y los casos de uso no deben depender de PostgreSQL, RabbitMQ ni del servidor de correo.
-- Solución: cada servicio declara puertos en application/port (QuestionRepository, NotificationRepository,
-  EmailSender, DomainEventPublisher...) y los adapta en infrastructure: JPA, RabbitMQ y el envío de correo. El correo es
-  simulado porque así lo decidió el docente (consulta 16); si se pidiera correo real solo cambia el adaptador.
-- Prueba: pruebas de persistencia sobre PostgreSQL real, de mensajería y ArquitecturaTest (ArchUnit), que
-  falla si el dominio depende de Spring, de JPA o de las capas externas.
+- Solución: cada servicio declara puertos en application/port (QuestionRepository, NotificationRepository, EmailSender, DomainEventPublisher...) y los adapta en infrastructure: JPA, RabbitMQ y el envío de correo. El correo es simulado porque así lo decidió el docente (consulta 16); si se pidiera correo real solo cambia el adaptador.
+- Prueba: pruebas de persistencia sobre PostgreSQL real, de mensajería y ArquitecturaTest (ArchUnit), que falla si el dominio depende de Spring, de JPA o de las capas externas.
 
 #### Facade · api-gateway
 
-- Problema: el frontend no debe conocer diez servicios, sus direcciones ni sus réplicas.
-- Solución: el gateway expone una sola interfaz bajo /api, resuelve los servicios por Eureka, valida el JWT,
-  aplica la tabla de roles y protege con circuit breaker, reintentos y bulkhead (documento 08).
+- Problema: el frontend no debe conocer los doce servicios, sus direcciones ni sus réplicas.
+- Solución: el gateway expone una sola interfaz bajo /api, resuelve los servicios por Eureka, valida el JWT, aplica la tabla de roles y protege con circuit breaker, reintentos y bulkhead.
 - Prueba: las 25 pruebas de api-gateway.
 
 #### Strategy · PoliticaDeDecision
 
 - Problema: hoy una pregunta se aprueba por unanimidad; mañana podría pedirse mayoría u otra regla.
-- Solución: PoliticaDeDecision.decidir(revisores, evaluaciones) es la interfaz y Unanimidad la estrategia
-  vigente (con un rechazo se cierra la ronda). CasoDeEvaluacion usa la interfaz, no la clase.
+- Solución: PoliticaDeDecision.decidir(revisores, evaluaciones) es la interfaz y Unanimidad la estrategia vigente (con un rechazo se cierra la ronda). CasoDeEvaluacion usa la interfaz, no la clase.
 - Prueba: UnanimidadTest y las pruebas de CasoDeEvaluacion.
 
 #### State · FaseDePregunta
 
-- Problema: lo que se puede hacer con una pregunta depende de su estado: solo el borrador se modifica y se envía,
-  solo la aprobada se publica, solo la rechazada se reabre. Esas reglas estaban repartidas en condicionales
-  (if (estado != BORRADOR)) por el servicio de aplicación.
-- Solución: cada estado es una clase (FaseBorrador, FaseEnRevision...) que implementa solo las operaciones que admite
-  (enviarARevision, iniciarRevision, aprobar, rechazar, reabrir, publicar, archivar) y devuelve el estado
-  siguiente; las demás lanzan OperacionNoPermitidaException con el mensaje de siempre. CicloDeVida (en lifecycle-service) delega en su fase
-  (esEditable, enviarARevision, reabrir...) y EstadoPregunta.puedePasarA también. EstadoPregunta sigue siendo el
-  identificador que se guarda y viaja en los eventos.
+- Problema: lo que se puede hacer con una pregunta depende de su estado: solo el borrador se modifica y se envía, solo la aprobada se publica, solo la rechazada se reabre. Esas reglas estaban repartidas en condicionales (if (estado != BORRADOR)) por el servicio de aplicación.
+- Solución: cada estado es una clase (FaseBorrador, FaseEnRevision...) que implementa solo las operaciones que admite (enviarARevision, iniciarRevision, aprobar, rechazar, reabrir, publicar, archivar) y devuelve el estado siguiente; las demás lanzan OperacionNoPermitidaException con el mensaje de siempre. CicloDeVida (en lifecycle-service) delega en su fase (esEditable, enviarARevision, reabrir...) y EstadoPregunta.puedePasarA también. EstadoPregunta sigue siendo el identificador que se guarda y viaja en los eventos.
 - Para agregar un estado nuevo: una clase más y una línea en FaseDePregunta.de.
-- Prueba: FaseDePreguntaTest (cada operación solo desde su estado, coincidencia con la tabla de RF-15 y que solo el borrador
-  se modifica) y EstadoPreguntaTest; las siete Fase*Test prueban cada fase.
+- Prueba: FaseDePreguntaTest (cada operación solo desde su estado, coincidencia con la tabla de RF-15 y que solo el borrador se modifica) y EstadoPreguntaTest; las siete Fase*Test prueban cada fase.
 
 #### Template Method · ReglaPorOpcion
 
-- Problema: dos de las reglas de validación recorrían las cuatro opciones con el mismo esqueleto (obtener las opciones,
-  saltar las vacías, armar el mensaje con la letra) y solo cambiaba lo que se comprueba en cada una.
-- Solución: ReglaPorOpcion.validar es el método plantilla (final): recorre A a D, omite las opciones que descarta
-  el gancho omitir y llama al paso abstracto evaluar, que implementa cada regla. Las subclases no repiten el recorrido.
+- Problema: dos de las reglas de validación recorrían las cuatro opciones con el mismo esqueleto (obtener las opciones, saltar las vacías, armar el mensaje con la letra) y solo cambiaba lo que se comprueba en cada una.
+- Solución: ReglaPorOpcion.validar es el método plantilla (final): recorre A a D, omite las opciones que descarta el gancho omitir y llama al paso abstracto evaluar, que implementa cada regla. Las subclases no repiten el recorrido.
 - Prueba: ReglaPorOpcionTest (el esqueleto con una regla espía y el gancho cambiado) y ReglasDeValidacionTest.
 
 #### Decorator · EmailConReintentos y EmailConRegistro
 
-- Problema: un servidor de correo real falla de vez en cuando por causas pasajeras y conviene dejar constancia de cada
-  envío, pero eso no es responsabilidad del caso de uso ni del adaptador que habla con el servidor.
-- Solución: ambos decoradores implementan el puerto EmailSender y envuelven a otro EmailSender. EmailConReintentos
-  repite el envío hasta notification.email-attempts veces (3 por defecto); EmailConRegistro registra y cuenta los envíos
-  correctos y fallidos. Se apilan en ApplicationConfig: el registro envuelve a los reintentos y estos al envío simulado.
+- Problema: un servidor de correo real falla de vez en cuando por causas pasajeras y conviene dejar constancia de cada envío, pero eso no es responsabilidad del caso de uso ni del adaptador que habla con el servidor.
+- Solución: ambos decoradores implementan el puerto EmailSender y envuelven a otro EmailSender. EmailConReintentos repite el envío hasta notification.email-attempts veces (3 por defecto); EmailConRegistro registra y cuenta los envíos correctos y fallidos. Se apilan en ApplicationConfig: el registro envuelve a los reintentos y estos al envío simulado.
 - Prueba: DecoradoresDeCorreoTest (reintento hasta que pasa, última excepción si no, conteo y apilado).
 
 #### Observer · eventos por RabbitMQ
 
-- Problema: lifecycle-service no debe llamar directamente a revisión, notificaciones, historial y catálogo cada vez
-  que cambia una pregunta.
-- Solución: el servicio publica un evento (sujeto) en el exchange bancopreguntas.events; cada interesado tiene
-  su cola y su @RabbitListener (observador). Agregar un observador nuevo, como audit-service, no cambia al
-  publicador. Los consumidores son idempotentes y el publicador usa el patrón Outbox.
+- Problema: lifecycle-service no debe llamar directamente a revisión, notificaciones, historial y simulacros cada vez que cambia una pregunta.
+- Solución: el servicio publica un evento (sujeto) en el exchange bancopreguntas.events; cada interesado tiene su cola y su @RabbitListener (observador). Agregar un observador nuevo, como audit-service, no cambia al publicador. Los consumidores son idempotentes y el publicador usa el patrón Outbox.
 - Prueba: las pruebas de los escuchas de eventos (EventsListenerTest, ReviewEventsListenerTest y equivalentes) y las de Outbox de bp-platform.
 
 
 ### 6.2 Patrones de arquitectura y de dominio
 
 
-**Tabla 23.** Del documento.
+**Tabla 23.** Patrones de arquitectura y de dominio.
 
 | Patrón | Qué resuelve | Dónde se ve |
 |---|---|---|
@@ -826,7 +776,7 @@ Están implementados nueve patrones GoF, con sus clases y pruebas, y los patrone
 | Servicio de dominio | Una regla que no pertenece a una sola entidad | PoliticaDeDecision y Unanimidad |
 | Repositorio | Esconder cómo se guarda un agregado | EvaluationRepository, que implementa JpaEvaluationRepository |
 | Evento de dominio | Avisar a otros servicios sin conocerlos | EvaluationSubmitted y ReviewCompleted |
-| Outbox transaccional | Que el evento y el cambio se guarden juntos | lifecycle-service y simulation-service |
+| Outbox transaccional | Que el evento y el cambio se guarden juntos | bp-platform, usado por assignment, evaluation, lifecycle, notification, question, simulation y user |
 | Consumidor idempotente | Que un evento repetido no se procese dos veces | ProcessedEvents en los servicios que escuchan |
 | API Gateway | Una sola entrada con seguridad, circuit breaker y reintentos | api-gateway |
 
@@ -834,7 +784,7 @@ Están implementados nueve patrones GoF, con sus clases y pruebas, y los patrone
 ### 6.3 Principios SOLID
 
 
-**Tabla 24.** Del documento.
+**Tabla 24.** Principios SOLID aplicados en el tercer corte.
 
 | Principio | Cómo se aplica en este corte |
 |---|---|
@@ -873,7 +823,7 @@ que solo corre cuando se le pasa la propiedad openapi.export para exportar el co
 Se mide el paquete domain de cada servicio: entidades, objetos de valor, enumeraciones, políticas y servicios de dominio. Las clases de excepción no
 se cuentan, porque son declaraciones sin lógica.
 
-**Tabla 25.** Resultado.
+**Tabla 25.** Pruebas y cobertura del dominio por servicio.
 
 | Servicio | Clases del dominio | Pruebas del servicio | Cobertura del dominio |
 |---|---|---|---|
@@ -896,7 +846,7 @@ Ninguna clase del dominio queda por debajo del 80 %. Las instrucciones sin cubri
 
 Al medir aparecieron clases con menos del 80 %. Se les escribió prueba propia:
 
-**Tabla 26.** Qué se agregó en este corte.
+**Tabla 26.** Pruebas escritas para las clases bajo el 80 %.
 
 | Clase | Servicio | Prueba nueva |
 |---|---|---|
@@ -909,7 +859,7 @@ Al medir aparecieron clases con menos del 80 %. Se les escribió prueba propia:
 
 Después de esa primera medición se agregaron pruebas directas para lo que seguía probándose solo de rebote:
 
-**Tabla 27.** Qué se agregó en este corte.
+**Tabla 27.** Pruebas directas agregadas después.
 
 | Clase | Servicio | Prueba nueva |
 |---|---|---|
@@ -935,9 +885,9 @@ Cada corte vive en su rama, que se integra a main cuando se entrega. Las ramas d
 | main | Entregas estables. Recibe cada corte con un merge | Rama de integración |
 | corte-1 | Monolito del primer corte, congelado | 31 commits, del 2026-09-07 al 2026-10-19 |
 | corte-2 | Microservicios y frontend del segundo corte | 103 commits en total, 74 sobre corte-1, hasta el 2026-11-03 |
-| corte-3 | Tercer corte: hexagonal con DDD, simulacros y seguimiento, cobertura, seguridad, Docker y documentos | 59 commits sobre corte-2 |
+| corte-3 | Tercer corte: hexagonal con DDD, simulacros y seguimiento, cobertura, seguridad, Docker y documentos | 60 commits sobre corte-2 |
 
-Los commits del tercer corte se prepararon en la rama local y se publican por partes, como pide el flujo de trabajo del equipo: primero la documentación y después cada servicio, de modo que cada parte compile.
+Los commits del tercer corte se prepararon en la rama local y se publicaron por partes, como pide el flujo de trabajo del equipo: primero la documentación y después cada servicio, de modo que cada parte compile.
 
 ### 8.2 Aporte de cada integrante
 
@@ -947,10 +897,10 @@ La autoría de un commit es la de quien escribió esa parte. El archivo .mailmap
 
 | Integrante | Corte 1 | Corte 2 | Corte 3 | Total |
 |---|---|---|---|---|
-| Edward Esteban Dávila Salazar | 22 | 41 | 33 | 96 |
+| Edward Esteban Dávila Salazar | 22 | 41 | 34 | 97 |
 | Laura Isabel Sánchez Fernández | 4 | 17 | 12 | 33 |
 | Kevin Yesid Castaño Herrera | 2 | 16 | 14 | 32 |
-| Total | 28 | 74 | 59 | 161 |
+| Total | 28 | 74 | 60 | 162 |
 
 ### 8.3 De Jira a Git
 
@@ -960,20 +910,20 @@ Cada historia de Jira tiene una carpeta del repositorio donde vive su código. C
 
 | Jira | Qué es | Carpeta | Commits | Autores |
 |---|---|---|---|---|
-| SCRUM-7 a 9, 24 | HU-01 a HU-04 en el monolito | monolito/modulos/modulo-preguntas, monolito/modulos/modulo-revision | 5 | Edward 2, Laura 2, Kevin 1 |
+| SCRUM-7 a 9, 24 | HU-01 a HU-04 en el monolito | modulo-preguntas, modulo-revision | 5 | Edward 2, Laura 2, Kevin 1 |
 | SCRUM-42, 52 a 54 | Docker Compose y RabbitMQ | docker-compose.yml, plataforma | 10 | Edward 8, Laura 2 |
-| SCRUM-43, 55 a 60 | question-service | servicios/question-service | 13 | Edward 8, Laura 5 |
-| SCRUM-44, 76, 77 | assignment-service y evaluation-service | servicios/assignment-service, servicios/evaluation-service | 11 | Kevin 7, Laura 3, Edward 1 |
-| SCRUM-45, 61 a 63 | user-service | servicios/user-service | 7 | Laura 4, Edward 3 |
-| SCRUM-46, 78, 79 | notification-service y email-service | servicios/notification-service, servicios/email-service | 13 | Edward 8, Laura 4, Kevin 1 |
-| SCRUM-47, 64 a 66 | api-gateway | infraestructura/api-gateway | 8 | Edward 6, Laura 2 |
+| SCRUM-43, 55 a 60 | question-service | question-service | 13 | Edward 8, Laura 5 |
+| SCRUM-44, 76, 77 | assignment-service y evaluation-service | assignment-service, evaluation-service | 11 | Kevin 7, Laura 3, Edward 1 |
+| SCRUM-45, 61 a 63 | user-service | user-service | 7 | Laura 4, Edward 3 |
+| SCRUM-46, 78, 79 | notification-service y email-service | notification-service, email-service | 13 | Edward 8, Laura 4, Kevin 1 |
+| SCRUM-47, 64 a 66 | api-gateway | api-gateway | 8 | Edward 6, Laura 2 |
 | SCRUM-49, 80 a 83 | Frontend web | frontend | 22 | Edward 19, Kevin 2, Laura 1 |
-| SCRUM-72, 84, 85 | history-service | servicios/history-service | 9 | Kevin 4, Edward 3, Laura 2 |
-| SCRUM-74, 87, 88 | Keycloak y entrada con nginx | infraestructura/keycloak, infraestructura/edge | 6 | Edward 4, Laura 2 |
-| SCRUM-92 | simulation-service | servicios/simulation-service | 11 | Edward 4, Kevin 4, Laura 3 |
-| SCRUM-93 | tracking-service | servicios/tracking-service | 9 | Edward 4, Laura 4, Kevin 1 |
-| SCRUM-105 | Hexagonal y DDD en evaluation-service | servicios/evaluation-service/src/main/java/co/unicauca/bancopreguntas/evaluation/adapter | 2 | Kevin 2 |
-| SCRUM-108 | Documentos de arquitectura y README | docs, README.md | 70 | Edward 44, Laura 19, Kevin 6 |
+| SCRUM-72, 84, 85 | history-service | history-service | 9 | Kevin 4, Edward 3, Laura 2 |
+| SCRUM-74, 87, 88 | Keycloak y entrada con nginx | keycloak, edge | 6 | Edward 4, Laura 2 |
+| SCRUM-92 | simulation-service | simulation-service | 11 | Edward 4, Kevin 4, Laura 3 |
+| SCRUM-93 | tracking-service | tracking-service | 9 | Edward 4, Laura 4, Kevin 1 |
+| SCRUM-105 | Hexagonal y DDD en evaluation-service | evaluation-service adapter | 2 | Kevin 2 |
+| SCRUM-108 | Documentos de arquitectura y README | docs, README.md | 71 | Edward 45, Laura 19, Kevin 6 |
 
 La columna de commits cuenta todos los commits de la rama corte-3 que tocaron la carpeta, desde el primero. Los de las historias del segundo corte vienen heredados de corte-2.
 
